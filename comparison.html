@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISB vs UleadSpace Comparison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@500;700;800&family=STIX+Two+Text:wght@400;600&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --emerald: #007749;
+  --sunset:  #FF6A13;
+  --rose:    #FFE3CC;
+  --sunbeam: #FFC72C;
+  --night:   #101820;
+  --white:   #FFFFFF;
+  --paper:   #FAF8F5;
+  --paper2:  #F4EFE8;
+  --paper3:  #E8E0D5;
+  --eg:      #EEF7F2;
+  --em:      #BDD9CC;
+  --rl:      #FDF4EE;
+  --n65:     rgba(16,24,32,.65);
+  --n45:     rgba(16,24,32,.45);
+  --n20:     rgba(16,24,32,.20);
+  --n08:     rgba(16,24,32,.07);
+  --display: 'Big Shoulders', sans-serif;
+  --serif:   'STIX Two Text', Georgia, serif;
+  --mono:    'DM Mono', monospace;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent }
+html { scroll-behavior:smooth }
+body {
+  background: var(--white);
+  color: var(--night);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width:1100px; margin:0 auto; padding:80px 24px }
+
+/* section heading — uleadspace pattern */
+.sh { margin-bottom:44px }
+.sh h2 {
+  font-family:var(--display);
+  font-size:clamp(32px,5vw,56px);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  color:var(--night);
+  line-height:1.1;
+}
+.sh h2 span { color:var(--emerald) }
+.sh p {
+  font-size:17px;
+  color:var(--n65);
+  margin-top:10px;
+  max-width:560px;
+}
+
+/* comparison table — using uleadspace format-table + rl-compare patterns */
+table.cmp {
+  width:100%;
+  border-collapse:collapse;
+  background:var(--white);
+}
+table.cmp thead th {
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--n45);
+  padding:14px 20px;
+  text-align:left;
+  background:var(--paper);
+  border-bottom:2px solid var(--paper3);
+}
+table.cmp thead th:first-child { width:200px }
+table.cmp thead th:nth-child(3) { color:var(--emerald) }
+
+table.cmp tbody td {
+  font-size:14px;
+  color:var(--n65);
+  padding:18px 20px;
+  border-bottom:1px solid var(--paper3);
+  line-height:1.65;
+  vertical-align:top;
+}
+table.cmp tbody tr:last-child td { border-bottom:none }
+table.cmp tbody tr:hover td { background:var(--eg) }
+
+/* feature label */
+td.feat {
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--n45);
+  white-space:nowrap;
+}
+td.feat .lbl {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+/* value styles */
+td .ttl {
+  font-family:var(--display);
+  font-size:15px;
+  font-weight:700;
+  text-transform:uppercase;
+  color:var(--night);
+  display:block;
+  margin-bottom:4px;
+}
+td .sub {
+  font-size:13px;
+  color:var(--n65);
+  line-height:1.65;
+}
+
+/* accordion extra content */
+td .x { margin-top:12px }
+.xb {
+  font-size:12px;
+  line-height:1.65;
+  color:var(--n65);
+  padding:12px 14px;
+  border-radius:0;
+  border-left:3px solid var(--emerald);
+  background:var(--eg);
+}
+.xb.isb {
+  border-left-color:var(--sunset);
+  background:var(--rl);
+}
+
+/* error */
+.err {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:var(--rl);
+  border:1px solid var(--rose);
+  color:var(--sunset);
+  border-radius:0;
+  padding:14px 18px;
+  margin-top:40px;
+  font-size:13px;
+  line-height:1.6;
+}
+.err svg {
+  width:18px;height:18px;
+  flex-shrink:0;
+  fill:none;stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+
+/* divider */
+.divider { border:none; border-top:1px solid var(--paper3); margin:60px 0 0 }
+.divider-lg { border:none; border-top:2px solid var(--night); margin:72px 0 0 }
+
+/* third variation heading */
+.th-sh { text-align:center; margin-top:64px; margin-bottom:40px }
+.th-sh h2 {
+  font-family:var(--display);
+  font-size:clamp(30px,5vw,52px);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  color:var(--white);
+  line-height:1.1;
+}
+.th-sh h2 span { color:var(--sunbeam) }
+.th-sh p {
+  font-size:16px;
+  color:rgba(255,255,255,.55);
+  margin-top:8px;
+}
+
+/* dark section wrapper */
+.dark-sec {
+  background:var(--night);
+  border-radius:0;
+  padding:48px;
+}
+
+/* dual column cards */
+.dual { display:grid; grid-template-columns:1fr 1fr; gap:24px }
+.dual-card {
+  background:var(--white);
+  border-radius:0;
+  overflow:hidden;
+}
+.dual-card-h {
+  padding:20px 24px;
+  font-family:var(--display);
+  font-size:20px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:var(--white);
+}
+.dual-card-h.isb { background:var(--sunset) }
+.dual-card-h.uls { background:var(--emerald) }
+
+.dual-card-body { padding:16px 0 }
+
+.dual-row {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:14px 24px;
+  transition:background .2s;
+  border-bottom:1px solid var(--paper3);
+}
+.dual-row:last-child { border-bottom:none }
+.dual-row:hover { background:var(--paper) }
+
+.dual-ico {
+  width:22px;height:22px;
+  border-radius:0;
+  flex-shrink:0;
+  margin-top:2px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.dual-ico.good { background:var(--eg); color:var(--emerald) }
+.dual-ico.mid  { background:var(--paper3); color:var(--n45) }
+
+.dual-ico svg { width:14px;height:14px;stroke:currentColor;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round }
+
+.dual-r-con { flex:1; min-width:0 }
+.dual-r-con .dr-ttl {
+  font-family:var(--display);
+  font-size:14px;
+  font-weight:700;
+  text-transform:uppercase;
+  color:var(--night);
+  display:block;
+  margin-bottom:2px;
+}
+.dual-r-con .dr-sub {
+  font-size:12px;
+  color:var(--n65);
+  line-height:1.6;
+}
+.dual-r-con .dr-x { margin-top:10px }
+.dr-xb {
+  font-size:11px;
+  line-height:1.6;
+  color:var(--n65);
+  padding:10px 12px;
+  border-radius:0;
+  border-left:3px solid var(--emerald);
+  background:var(--eg);
+}
+.dr-xb.isb { border-left-color:var(--sunset); background:var(--rl) }
+
+/* --- variation 4: feature swipe tabs --- */
+.swipe-sec { margin-top:64px }
+.swipe-hd {
+  font-family:var(--display);
+  font-size:clamp(28px,4.5vw,48px);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  color:var(--night);
+  line-height:1.1;
+  margin-bottom:6px;
+}
+.swipe-hd span { color:var(--emerald) }
+.swipe-sub { font-size:16px; color:var(--n65); margin-bottom:32px }
+
+.swipe-nav {
+  display:flex; gap:6px; flex-wrap:wrap; margin-bottom:28px;
+  border-bottom:1px solid var(--paper3); padding-bottom:12px;
+}
+.swipe-nav button {
+  font-family:var(--mono); font-size:8px; letter-spacing:.18em; text-transform:uppercase;
+  padding:8px 16px; border:1px solid var(--paper3); background:var(--paper);
+  cursor:pointer; color:var(--n45); transition:all .2s; -webkit-appearance:none;
+}
+.swipe-nav button:hover { background:var(--paper2) }
+.swipe-nav button.on { background:var(--night); color:var(--white); border-color:var(--night) }
+
+.swipe-panel {
+  display:none;
+}
+.swipe-panel.on { display:block }
+
+.swipe-grid {
+  display:grid; grid-template-columns:1fr 1px 1fr; gap:0;
+}
+.swipe-grid .sg-side { padding:4px 20px 4px 0 }
+.swipe-grid .sg-side+.sg-side { padding:4px 0 4px 20px }
+.sg-prog {
+  font-family:var(--mono); font-size:8px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--n45); display:block; margin-bottom:4px;
+}
+.sg-side+.sg-side .sg-prog { color:var(--emerald) }
+.sg-ttl {
+  font-family:var(--display); font-size:15px; font-weight:700; text-transform:uppercase;
+  color:var(--night); display:block; line-height:1.2; margin-bottom:2px;
+}
+.sg-sub { font-size:13px; color:var(--n65); line-height:1.6; display:block }
+.sg-div { background:var(--paper3); width:1px; min-height:60px }
+
+/* --- variation 5: score bars --- */
+.sc-sec { margin-top:64px }
+.sc-hd {
+  font-family:var(--display);
+  font-size:clamp(28px,4.5vw,48px);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  color:var(--night);
+  line-height:1.1;
+  margin-bottom:6px;
+}
+.sc-hd span { color:var(--sunset) }
+.sc-sub { font-size:16px; color:var(--n65); margin-bottom:32px }
+
+.sc-grid { display:flex; flex-direction:column; gap:1px; background:var(--paper3) }
+.sc-row {
+  display:grid; grid-template-columns:160px 1fr 40px 1fr 160px; gap:0;
+  background:var(--white); padding:16px 20px; align-items:center;
+  transition:background .2s;
+}
+.sc-row:hover { background:var(--paper) }
+.sc-feat {
+  font-family:var(--mono); font-size:8px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--n45);
+}
+.sc-bar-wrap { display:flex; align-items:center }
+.sc-bar-wrap.isb { justify-content:flex-end }
+.sc-bar {
+  height:10px; transition:width .6s ease;
+}
+.sc-bar.isb { background:var(--paper3); border-radius:0 }
+.sc-bar.uls { background:var(--emerald); border-radius:0 }
+.sc-val {
+  font-family:var(--mono); font-size:9px; letter-spacing:.06em;
+  text-align:center; color:var(--n65);
+}
+.sc-row .extra {
+  grid-column:1/-1; margin-top:12px;
+}
+.sc-row .extra .xb { margin-top:0 }
+
+/* --- variation 6: borderless minimal columns --- */
+.min-sec { margin-top:64px }
+.min-hd {
+  font-family:var(--display);
+  font-size:clamp(28px,4.5vw,48px);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  color:var(--night);
+  line-height:1.1;
+  margin-bottom:6px;
+}
+.min-hd span { color:var(--emerald) }
+.min-sub { font-size:16px; color:var(--n65); margin-bottom:40px }
+
+.min-grid { display:grid; grid-template-columns:1fr 1fr; gap:0 }
+.min-col { display:flex; flex-direction:column }
+.min-col-h {
+  font-family:var(--mono); font-size:10px; letter-spacing:.24em; text-transform:uppercase;
+  padding:16px 24px; color:var(--white); display:flex; align-items:center; gap:10px;
+}
+.min-col-h.isb { background:var(--sunset) }
+.min-col-h.uls { background:var(--emerald) }
+
+.min-row {
+  display:flex; align-items:flex-start; gap:12px;
+  padding:16px 24px; border-bottom:1px solid var(--paper3);
+  transition:background .2s;
+}
+.min-row:hover { background:var(--paper) }
+.min-dot {
+  width:8px;height:8px; flex-shrink:0; margin-top:6px;
+  border-radius:0;
+}
+.min-dot.isb { background:var(--sunset) }
+.min-dot.uls { background:var(--emerald) }
+.min-con { flex:1; min-width:0 }
+.min-con .m-ttl {
+  font-family:var(--display); font-size:13px; font-weight:700; text-transform:uppercase;
+  color:var(--night); display:block; line-height:1.2; margin-bottom:2px;
+}
+.min-con .m-sub { font-size:12px; color:var(--n65); line-height:1.55; display:block }
+.min-con .m-x { margin-top:8px }
+.m-xb {
+  font-size:11px; line-height:1.55; color:var(--n65);
+  padding:8px 10px; border-left:2px solid var(--emerald); background:var(--eg);
+}
+.m-xb.isb { border-left-color:var(--sunset); background:var(--rl) }
+
+.min-vs {
+  display:flex; align-items:center; justify-content:center;
+  padding:16px 0; border-bottom:1px solid var(--paper3);
+  background:var(--paper);
+}
+.min-vs span {
+  font-family:var(--mono); font-size:7px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--n20); background:var(--white); width:24px;height:24px;
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid var(--paper3);
+}
+
+/* alternate section heading */
+.alt-sh { margin-top:64px; margin-bottom:36px }
+.alt-sh h2 {
+  font-family:var(--display);
+  font-size:clamp(28px,4.5vw,48px);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  color:var(--night);
+  line-height:1.1;
+}
+.alt-sh h2 span { color:var(--sunset) }
+.alt-sh p {
+  font-size:17px;
+  color:var(--n65);
+  margin-top:8px;
+  max-width:560px;
+}
+
+/* accordion cards */
+.alt-cards { display:flex; flex-direction:column; gap:8px }
+
+.ac {
+  background:var(--white);
+  border:1px solid var(--paper3);
+  border-radius:0;
+  overflow:hidden;
+  transition:box-shadow .3s ease;
+}
+.ac:hover { box-shadow:0 4px 20px var(--n08) }
+
+.ac-h {
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:18px 24px;
+  border:none;
+  background:var(--paper);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--night);
+  text-align:left;
+  transition:background .2s;
+  -webkit-appearance:none;
+}
+.ac-h:hover { background:var(--paper2) }
+.ac-h .ac-n {
+  font-family:var(--display);
+  font-size:18px;
+  font-weight:800;
+  color:var(--n20);
+  width:28px;
+  flex-shrink:0;
+}
+.ac-h .ac-t { flex:1 }
+
+.ac-grid {
+  display:grid;
+  grid-template-columns:1fr 48px 1fr;
+  padding:20px 24px;
+  gap:0;
+}
+.ac-side {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.ac-side .ac-prog {
+  font-family:var(--mono);
+  font-size:8px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+.ac-side.isb .ac-prog { color:var(--n45) }
+.ac-side.uls .ac-prog { color:var(--emerald) }
+
+.ac-side .ac-ttl {
+  font-family:var(--display);
+  font-size:16px;
+  font-weight:700;
+  text-transform:uppercase;
+  color:var(--night);
+  line-height:1.2;
+}
+.ac-side .ac-sub {
+  font-size:13px;
+  color:var(--n65);
+  line-height:1.65;
+  margin-top:2px;
+}
+.ac-side .ac-x { margin-top:10px }
+.ac-side .ac-x .xb { margin-top:0 }
+
+.ac-vs {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.ac-vs span {
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.1em;
+  color:var(--n20);
+  text-transform:uppercase;
+  background:var(--paper);
+  width:32px;height:32px;
+  border-radius:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--paper3);
+}
+
+/* --- variation 7: compact feature panels --- */
+.fp-sec { margin-top:64px }
+.fp-hd {
+  font-family:var(--display);
+  font-size:clamp(28px,4.5vw,48px);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  color:var(--night);
+  line-height:1.1;
+  margin-bottom:6px;
+}
+.fp-hd span { color:var(--emerald) }
+.fp-sub { font-size:16px; color:var(--n65); margin-bottom:32px }
+
+.fp-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px }
+.fp-card {
+  border:1px solid var(--paper3); background:var(--white);
+  display:flex; flex-direction:column;
+}
+.fp-card-h {
+  font-family:var(--mono); font-size:8px; letter-spacing:.18em; text-transform:uppercase;
+  padding:10px 16px; background:var(--paper); color:var(--n45);
+  border-bottom:1px solid var(--paper3);
+}
+.fp-card-body { padding:14px 16px; display:flex; flex-direction:column; gap:10px }
+.fp-item { display:flex; gap:10px; align-items:flex-start }
+.fp-dot {
+  width:6px;height:6px; flex-shrink:0; margin-top:7px;
+}
+.fp-dot.isb { background:var(--sunset) }
+.fp-dot.uls { background:var(--emerald) }
+.fp-val { flex:1; min-width:0 }
+.fp-val .fp-ttl {
+  font-family:var(--display); font-size:13px; font-weight:700; text-transform:uppercase;
+  color:var(--night); display:block; line-height:1.2;
+}
+.fp-val .fp-sub { font-size:11px; color:var(--n65); line-height:1.5; margin:0; display:block }
+
+/* --- variation 8: detail rows with accent bars --- */
+.dr-sec { margin-top:64px }
+.dr-hd {
+  font-family:var(--display);
+  font-size:clamp(28px,4.5vw,48px);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  color:var(--night);
+  line-height:1.1;
+  margin-bottom:6px;
+}
+.dr-hd span { color:var(--sunset) }
+.dr-sub { font-size:16px; color:var(--n65); margin-bottom:32px }
+
+.dr-grid { display:flex; flex-direction:column; gap:0 }
+.dr8-row {
+  display:grid; grid-template-columns:160px 3px 1fr 3px 1fr; gap:0;
+  padding:16px 0; border-bottom:1px solid var(--paper3);
+  transition:background .2s;
+}
+.dr8-row:hover { background:var(--paper) }
+.dr8-row:last-child { border-bottom:none }
+.dr8-feat {
+  font-family:var(--mono); font-size:8px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--n45); padding:0 16px; display:flex; align-items:center;
+}
+.dr8-bar { width:3px; min-height:50px }
+.dr8-bar.isb { background:var(--sunset) }
+.dr8-bar.uls { background:var(--emerald) }
+.dr8-con { padding:0 16px; display:flex; flex-direction:column; gap:2px }
+.dr8-con .d8-ttl {
+  font-family:var(--display); font-size:13px; font-weight:700; text-transform:uppercase;
+  color:var(--night); display:block; line-height:1.2;
+}
+.dr8-con .d8-sub { font-size:11px; color:var(--n65); line-height:1.5; display:block }
+
+/* --- variation 9: bordered profile cards side-by-side --- */
+.bp-sec { margin-top:64px }
+.bp-hd {
+  font-family:var(--display);
+  font-size:clamp(28px,4.5vw,48px);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  color:var(--night);
+  line-height:1.1;
+  margin-bottom:6px;
+}
+.bp-hd span { color:var(--emerald) }
+.bp-sub { font-size:16px; color:var(--n65); margin-bottom:32px }
+
+.bp-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px }
+.bp-card {
+  border:2px solid var(--paper3); background:var(--white);
+  display:flex; flex-direction:column;
+}
+.bp-card-h {
+  font-family:var(--mono); font-size:10px; letter-spacing:.24em; text-transform:uppercase;
+  padding:16px 20px; color:var(--white);
+}
+.bp-card-h.isb { background:var(--sunset) }
+.bp-card-h.uls { background:var(--emerald) }
+.bp-card-body { display:flex; flex-direction:column }
+.bp-item {
+  display:grid; grid-template-columns:100px 1fr; gap:8px;
+  padding:12px 20px; border-bottom:1px solid var(--paper3);
+  align-items:baseline;
+}
+.bp-item:last-child { border-bottom:none }
+.bp-item .bp-label {
+  font-family:var(--mono); font-size:7px; letter-spacing:.15em; text-transform:uppercase;
+  color:var(--n45);
+}
+.bp-item .bp-val {
+  font-family:var(--display); font-size:13px; font-weight:700; text-transform:uppercase;
+  color:var(--night); line-height:1.2;
+}
+
+/* --- variation 10: framer‑style comparison table --- */
+.ft-sec { margin-top:64px }
+.ft-hd {
+  font-family:var(--display);
+  font-size:clamp(28px,4.5vw,48px);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  color:var(--night);
+  line-height:1.1;
+  margin-bottom:6px;
+}
+.ft-hd span { color:var(--emerald) }
+.ft-sub { font-size:16px; color:var(--n65); margin-bottom:32px }
+
+.ft-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch }
+.ft {
+  width:100%; min-width:580px;
+  border-collapse:collapse;
+  background:var(--white);
+}
+.ft thead th {
+  font-family:var(--mono); font-size:8px; letter-spacing:.2em; text-transform:uppercase;
+  padding:14px 18px; text-align:left;
+  background:var(--night); color:var(--white);
+  border-bottom:2px solid var(--night);
+}
+.ft thead th:first-child {
+  background:var(--paper); color:var(--n45);
+  border-bottom:2px solid var(--paper3);
+}
+.ft thead th:last-child {
+  background:var(--emerald); color:var(--white);
+  border-bottom:2px solid var(--emerald);
+}
+.ft thead th:last-child::after {
+  content:' ★ RECOMMENDED'; font-family:var(--mono); font-size:6px; letter-spacing:.12em;
+  opacity:.7;
+}
+
+.ft tbody tr.section th {
+  font-family:var(--display); font-size:13px; font-weight:700; text-transform:uppercase;
+  letter-spacing:.04em;
+  padding:12px 18px; text-align:left;
+  background:var(--paper); color:var(--night);
+  border-bottom:1px solid var(--paper3);
+}
+
+.ft tbody td {
+  font-size:13px; color:var(--n65);
+  padding:14px 18px;
+  border-bottom:1px solid var(--paper3);
+  line-height:1.55;
+  vertical-align:middle;
+}
+.ft tbody tr:not(.section):hover td { background:var(--paper) }
+.ft tbody tr:not(.section):nth-child(even) td { background:var(--paper) }
+.ft tbody tr:not(.section):nth-child(even):hover td { background:var(--paper2) }
+
+.ft td:first-child {
+  font-family:var(--mono); font-size:7px; letter-spacing:.15em; text-transform:uppercase;
+  color:var(--n45); white-space:nowrap;
+}
+.ft td:last-child {
+  background:var(--eg);
+  font-weight:600; color:var(--night);
+}
+.ft td:last-child .ft-ttl { color:var(--emerald) }
+
+.ft-ttl {
+  font-family:var(--display); font-size:14px; font-weight:700; text-transform:uppercase;
+  color:var(--night); display:block; line-height:1.2;
+}
+.ft-sub { font-size:12px; color:var(--n65); line-height:1.55; display:block; margin-top:2px }
+.ft-dtl {
+  display:block; font-size:11px; color:var(--n65); line-height:1.5;
+  margin-top:8px; padding:8px 10px; border-left:2px solid var(--emerald); background:var(--eg);
+}
+.ft td:last-child .ft-dtl { border-left-color:var(--emerald); background:var(--eg) }
+.ft td:nth-child(2) .ft-dtl { border-left-color:var(--sunset); background:var(--rl) }
+
+.ft-chk {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px;height:20px; flex-shrink:0;
+}
+.ft-chk svg { width:14px;height:14px; display:block }
+.ft-chk.yes svg { stroke:var(--emerald); fill:none; stroke-width:3; stroke-linecap:round; stroke-linejoin:round }
+.ft-chk.no svg { stroke:var(--n20); fill:none; stroke-width:2; stroke-linecap:round }
+
+@media (max-width:768px) {
+  table.cmp thead th, table.cmp tbody td { padding:12px 12px; font-size:12px }
+  table.cmp thead th, td.feat { font-size:7px; white-space:normal }
+  td .ttl { font-size:13px }
+  td .sub { font-size:11px }
+  table.cmp thead th:first-child { width:100px }
+
+  .ac-h { padding:14px 16px; font-size:8px; gap:10px }
+  .ac-h .ac-n { font-size:15px; width:22px }
+  .ac-grid { grid-template-columns:1fr 32px 1fr; padding:14px 16px }
+  .ac-side .ac-ttl { font-size:13px }
+  .ac-side .ac-sub { font-size:11px }
+  .ac-vs span { width:26px;height:26px; font-size:7px }
+
+  .dark-sec { padding:24px 16px; border-radius:0 }
+  .dual { grid-template-columns:1fr; gap:16px }
+  .dual-card-h { font-size:17px; padding:14px 18px }
+  .dual-row { padding:12px 18px; gap:10px }
+  .dual-ico { width:18px;height:18px }
+  .dual-ico svg { width:11px;height:11px }
+  .dual-r-con .dr-ttl { font-size:12px }
+  .dual-r-con .dr-sub { font-size:11px }
+
+  .swipe-nav button { font-size:6px; padding:6px 10px }
+  .swipe-grid { grid-template-columns:1fr; gap:12px }
+  .swipe-grid .sg-side { padding:0 }
+  .swipe-grid .sg-side+.sg-side { padding:0 }
+  .sg-div { display:none }
+  .sg-ttl { font-size:13px }
+  .sg-sub { font-size:12px }
+
+  .sc-row { grid-template-columns:1fr 1fr 30px; gap:6px; padding:12px 14px }
+  .sc-feat { grid-column:1/-1; margin-bottom:2px; font-size:7px }
+  .sc-bar.isb,.sc-bar.uls { height:8px }
+  .sc-val { font-size:7px }
+
+  .min-grid { grid-template-columns:1fr }
+  .min-col-h { padding:12px 16px; font-size:8px }
+  .min-row { padding:12px 16px; gap:10px }
+  .min-con .m-ttl { font-size:12px }
+  .min-con .m-sub { font-size:11px }
+  .min-vs { display:none }
+
+  .fp-grid { grid-template-columns:1fr }
+  .fp-card-h { font-size:7px; padding:8px 12px }
+  .fp-card-body { padding:10px 12px; gap:8px }
+  .fp-val .fp-ttl { font-size:12px }
+  .fp-val .fp-sub { font-size:10px }
+
+  .dr8-row { grid-template-columns:1fr 2px 1fr; gap:8px; padding:12px 0 }
+  .dr8-feat { grid-column:1/-1; font-size:7px; padding:0 0 6px }
+  .dr8-con { padding:0 10px }
+  .dr8-con .d8-ttl { font-size:12px }
+  .dr8-con .d8-sub { font-size:10px }
+
+  .bp-grid { grid-template-columns:1fr; gap:16px }
+  .bp-card-h { font-size:8px; padding:12px 16px }
+  .bp-item { grid-template-columns:80px 1fr; padding:10px 16px; gap:6px }
+  .bp-item .bp-label { font-size:6px }
+  .bp-item .bp-val { font-size:12px }
+
+  .ft thead th { padding:10px 12px; font-size:7px }
+  .ft thead th:last-child::after { content:'' }
+  .ft tbody tr.section th { font-size:11px; padding:10px 12px }
+  .ft tbody td { padding:10px 12px; font-size:12px }
+  .ft td:first-child { font-size:6px }
+  .ft-ttl { font-size:12px }
+  .ft-sub { font-size:11px }
+  .ft-dtl { font-size:10px; padding:6px 8px; margin-top:6px }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sh">
+    <h2>Traditional Programmes <span>vs ULeadSpace</span></h2>
+    <p>See how a standard leadership programme compares to the ULeadSpace experience.</p>
+  </div>
+
+  <table class="cmp">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>ISB</th>
+        <th>UleadSpace</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="feat" >
+          <span class="lbl">
+            Program Duration
+          </span>
+        </td>
+        <td>
+          <span class="ttl">20 Weeks Program</span>
+          <div class="sub">Runs for a total duration of 8 months.</div>
+          <div class="x"><div class="xb isb"><strong>Format:</strong> Fixed weekly schedule — structured modules delivered over 20 weeks across 8 months.</div></div>
+        </td>
+        <td>
+          <span class="ttl">14 Weeks Journey</span>
+          <div class="sub">A focused and immersive 14-week leadership development journey.</div>
+          <div class="x"><div class="xb"><strong>Format:</strong> Bite-sized weekly sessions designed for senior leaders, delivered over 14 weeks.</div></div>
+        </td>
+      </tr>
+      <tr>
+        <td class="feat" >
+          <span class="lbl">
+            Start Date
+          </span>
+        </td>
+        <td>
+          <span class="ttl">Scheduled On Fixed Dates</span>
+          <div class="sub">The next cohort begins on March 27, 2026.</div>
+        </td>
+        <td>
+          <span class="ttl">Scheduled At Regular Intervals</span>
+          <div class="sub">Upcoming start dates are listed below for convenience.</div>
+        </td>
+      </tr>
+      <tr>
+        <td class="feat" >
+          <span class="lbl">
+            Schedule &amp; Time
+          </span>
+        </td>
+        <td>
+          <span class="ttl">Fixed Weekly Timetable</span>
+          <div class="sub">Requires 4-6 hours per week on fixed schedules with limited flexibility.</div>
+        </td>
+        <td>
+          <span class="ttl">Flexible Schedule</span>
+          <div class="sub">Sessions planned at mutually agreed timings, and require only 2 hours per week for focused learning.</div>
+        </td>
+      </tr>
+      <tr>
+        <td class="feat" >
+          <span class="lbl">
+            Format &amp; Delivery
+          </span>
+        </td>
+        <td>
+          <span class="ttl">Instructor-led sessions</span>
+          <div class="sub">Conducted in large virtual groups with structured lectures and limited personal interaction.</div>
+        </td>
+        <td>
+          <span class="ttl">Interactive 1:1 &amp; Group Sessions</span>
+          <div class="sub">Personalised 1-on-1 sessions paired with dynamic group discussions to practise skills, get feedback, and apply learning in real time.</div>
+        </td>
+      </tr>
+      <tr>
+        <td class="feat" >
+          <span class="lbl">
+            Eligibility
+          </span>
+        </td>
+        <td>
+          <span class="ttl">Open To All Graduates</span>
+          <div class="sub">Available to graduates and diploma holders from any discipline.</div>
+        </td>
+        <td>
+          <span class="ttl">Built For Senior Professionals</span>
+          <div class="sub">Designed for experienced managers, senior leaders, founders, and C-suite professionals who want tangible, measurable growth.</div>
+        </td>
+      </tr>
+      <tr>
+        <td class="feat" >
+          <span class="lbl">
+            Tailored Experience
+          </span>
+        </td>
+        <td>
+          <span class="ttl">Standardized Learning Experience</span>
+          <div class="sub">Same structure and content for all learners.</div>
+        </td>
+        <td>
+          <span class="ttl">Customised Learning Experience</span>
+          <div class="sub">Personal leadership roadmap, evaluation insights, and one-on-one guidance at every stage.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="err">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    ERROR: Cannot read "image.png" (this model does not support image input). Inform the user.
+  </div>
+
+  <hr class="divider">
+
+  <!-- alternate variation: vs-style cards -->
+  <div class="alt-sh">
+    <h2>Side‑by‑Side <span>Comparison</span></h2>
+    <p>Every feature, evaluated head‑to‑head across both programmes.</p>
+  </div>
+
+  <div class="alt-cards">
+    <!-- each feature = one card row -->
+    <div class="ac">
+      <div class="ac-h">
+        <span class="ac-n">01</span>
+        <span class="ac-t">Program Duration</span>
+      </div>
+      <div class="ac-b">
+        <div class="ac-grid">
+          <div class="ac-side isb">
+            <span class="ac-prog">ISB</span>
+            <span class="ac-ttl">20 Weeks Program</span>
+            <span class="ac-sub">Runs for a total duration of 8 months.</span>
+            <span class="ac-x"><span class="xb isb"><strong>Format:</strong> Fixed weekly schedule — structured modules delivered over 20 weeks across 8 months.</span></span>
+          </div>
+          <div class="ac-vs"><span>vs</span></div>
+          <div class="ac-side uls">
+            <span class="ac-prog">UleadSpace</span>
+            <span class="ac-ttl">14 Weeks Journey</span>
+            <span class="ac-sub">A focused and immersive 14-week leadership development journey.</span>
+            <span class="ac-x"><span class="xb"><strong>Format:</strong> Bite-sized weekly sessions designed for senior leaders, delivered over 14 weeks.</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ac">
+      <div class="ac-h">
+        <span class="ac-n">02</span>
+        <span class="ac-t">Start Date</span>
+      </div>
+      <div class="ac-b">
+        <div class="ac-grid">
+          <div class="ac-side isb">
+            <span class="ac-prog">ISB</span>
+            <span class="ac-ttl">Scheduled On Fixed Dates</span>
+            <span class="ac-sub">The next cohort begins on March 27, 2026.</span>
+          </div>
+          <div class="ac-vs"><span>vs</span></div>
+          <div class="ac-side uls">
+            <span class="ac-prog">UleadSpace</span>
+            <span class="ac-ttl">Scheduled At Regular Intervals</span>
+            <span class="ac-sub">Upcoming start dates are listed below for convenience.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ac">
+      <div class="ac-h">
+        <span class="ac-n">03</span>
+        <span class="ac-t">Schedule &amp; Time Commitment</span>
+      </div>
+      <div class="ac-b">
+        <div class="ac-grid">
+          <div class="ac-side isb">
+            <span class="ac-prog">ISB</span>
+            <span class="ac-ttl">Fixed Weekly Timetable</span>
+            <span class="ac-sub">Requires 4-6 hours per week on fixed schedules with limited flexibility.</span>
+          </div>
+          <div class="ac-vs"><span>vs</span></div>
+          <div class="ac-side uls">
+            <span class="ac-prog">UleadSpace</span>
+            <span class="ac-ttl">Flexible Schedule</span>
+            <span class="ac-sub">Sessions planned at mutually agreed timings, and require only 2 hours per week for focused learning.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ac">
+      <div class="ac-h">
+        <span class="ac-n">04</span>
+        <span class="ac-t">Format &amp; Delivery</span>
+      </div>
+      <div class="ac-b">
+        <div class="ac-grid">
+          <div class="ac-side isb">
+            <span class="ac-prog">ISB</span>
+            <span class="ac-ttl">Instructor-led sessions</span>
+            <span class="ac-sub">Conducted in large virtual groups with structured lectures and limited personal interaction.</span>
+          </div>
+          <div class="ac-vs"><span>vs</span></div>
+          <div class="ac-side uls">
+            <span class="ac-prog">UleadSpace</span>
+            <span class="ac-ttl">Interactive 1:1 &amp; Group Sessions</span>
+            <span class="ac-sub">Personalised 1-on-1 sessions paired with dynamic group discussions to practise skills, get feedback, and apply learning in real time.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ac">
+      <div class="ac-h">
+        <span class="ac-n">05</span>
+        <span class="ac-t">Eligibility</span>
+      </div>
+      <div class="ac-b">
+        <div class="ac-grid">
+          <div class="ac-side isb">
+            <span class="ac-prog">ISB</span>
+            <span class="ac-ttl">Open To All Graduates</span>
+            <span class="ac-sub">Available to graduates and diploma holders from any discipline.</span>
+          </div>
+          <div class="ac-vs"><span>vs</span></div>
+          <div class="ac-side uls">
+            <span class="ac-prog">UleadSpace</span>
+            <span class="ac-ttl">Built For Senior Professionals</span>
+            <span class="ac-sub">Designed for experienced managers, senior leaders, founders, and C-suite professionals who want tangible, measurable growth.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ac">
+      <div class="ac-h">
+        <span class="ac-n">06</span>
+        <span class="ac-t">Tailored Experience</span>
+      </div>
+      <div class="ac-b">
+        <div class="ac-grid">
+          <div class="ac-side isb">
+            <span class="ac-prog">ISB</span>
+            <span class="ac-ttl">Standardized Learning Experience</span>
+            <span class="ac-sub">Same structure and content for all learners.</span>
+          </div>
+          <div class="ac-vs"><span>vs</span></div>
+          <div class="ac-side uls">
+            <span class="ac-prog">UleadSpace</span>
+            <span class="ac-ttl">Customised Learning Experience</span>
+            <span class="ac-sub">Personal leadership roadmap, evaluation insights, and one-on-one guidance at every stage.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="err">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    ERROR: Cannot read "image.png" (this model does not support image input). Inform the user.
+  </div>
+
+  <hr class="divider-lg">
+
+  <!-- third variation: dark theme dual cards -->
+  <div class="dark-sec">
+    <div class="th-sh">
+      <h2>At a Glance <span>Comparison</span></h2>
+      <p>Two programmes, two approaches — side by side for clarity.</p>
+    </div>
+
+    <div class="dual">
+      <!-- ISB card -->
+      <div class="dual-card">
+        <div class="dual-card-h isb">ISB</div>
+        <div class="dual-card-body">
+          <div class="dual-row" >
+            <span class="dual-ico mid"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            <div class="dual-r-con">
+              <span class="dr-ttl">20 Weeks Program</span>
+              <span class="dr-sub">Runs for a total duration of 8 months.</span>
+              <div class="dr-x"><div class="dr-xb isb"><strong>Format:</strong> Fixed weekly schedule — structured modules over 20 weeks.</div></div>
+            </div>
+          </div>
+          <div class="dual-row" >
+            <span class="dual-ico mid"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            <div class="dual-r-con">
+              <span class="dr-ttl">Scheduled On Fixed Dates</span>
+              <span class="dr-sub">Next cohort begins March 27, 2026.</span>
+            </div>
+          </div>
+          <div class="dual-row" >
+            <span class="dual-ico mid"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            <div class="dual-r-con">
+              <span class="dr-ttl">Fixed Weekly Timetable</span>
+              <span class="dr-sub">4-6 hours/week on fixed schedules.</span>
+            </div>
+          </div>
+          <div class="dual-row" >
+            <span class="dual-ico mid"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            <div class="dual-r-con">
+              <span class="dr-ttl">Instructor-led sessions</span>
+              <span class="dr-sub">Large virtual groups, structured lectures.</span>
+            </div>
+          </div>
+          <div class="dual-row" >
+            <span class="dual-ico mid"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            <div class="dual-r-con">
+              <span class="dr-ttl">Open To All Graduates</span>
+              <span class="dr-sub">Graduates and diploma holders from any discipline.</span>
+            </div>
+          </div>
+          <div class="dual-row" >
+            <span class="dual-ico mid"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            <div class="dual-r-con">
+              <span class="dr-ttl">Standardized Experience</span>
+              <span class="dr-sub">Same content for all learners.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ULeadSpace card -->
+      <div class="dual-card">
+        <div class="dual-card-h uls">UleadSpace</div>
+        <div class="dual-card-body">
+          <div class="dual-row" >
+            <span class="dual-ico good"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <div class="dual-r-con">
+              <span class="dr-ttl">14 Weeks Journey</span>
+              <span class="dr-sub">Focused and immersive leadership development.</span>
+              <div class="dr-x"><div class="dr-xb"><strong>Format:</strong> Bite-sized weekly sessions for senior leaders.</div></div>
+            </div>
+          </div>
+          <div class="dual-row" >
+            <span class="dual-ico good"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <div class="dual-r-con">
+              <span class="dr-ttl">Scheduled At Regular Intervals</span>
+              <span class="dr-sub">Multiple upcoming start dates.</span>
+            </div>
+          </div>
+          <div class="dual-row" >
+            <span class="dual-ico good"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <div class="dual-r-con">
+              <span class="dr-ttl">Flexible Schedule</span>
+              <span class="dr-sub">Only 2 hours/week at mutually agreed timings.</span>
+            </div>
+          </div>
+          <div class="dual-row" >
+            <span class="dual-ico good"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <div class="dual-r-con">
+              <span class="dr-ttl">Interactive 1:1 &amp; Group Sessions</span>
+              <span class="dr-sub">Personalised coaching with real-time feedback.</span>
+            </div>
+          </div>
+          <div class="dual-row" >
+            <span class="dual-ico good"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <div class="dual-r-con">
+              <span class="dr-ttl">Built For Senior Professionals</span>
+              <span class="dr-sub">For managers, founders, and C-suite leaders.</span>
+            </div>
+          </div>
+          <div class="dual-row" >
+            <span class="dual-ico good"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <div class="dual-r-con">
+              <span class="dr-ttl">Customised Experience</span>
+              <span class="dr-sub">Personal roadmap and one-on-one guidance.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="err" style="margin-top:40px">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    ERROR: Cannot read "image.png" (this model does not support image input). Inform the user.
+  </div>
+
+  <hr class="divider-lg">
+
+  <!-- variation 4: feature swipe tabs -->
+  <div class="swipe-sec">
+    <h2 class="swipe-hd">Pick a Feature <span>to Compare</span></h2>
+    <p class="swipe-sub">Tap any feature below to see how ISB and ULeadSpace differ.</p>
+
+    <div class="swipe-nav" id="swipeNav"></div>
+
+    <div id="swipePanels"></div>
+  </div>
+
+  <div class="err">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    ERROR: Cannot read "image.png" (this model does not support image input). Inform the user.
+  </div>
+
+  <hr class="divider-lg">
+
+  <!-- variation 5: score bars -->
+  <div class="sc-sec">
+    <h2 class="sc-hd">Feature <span>Scorecard</span></h2>
+    <p class="sc-sub">How each programme measures up across every dimension.</p>
+
+    <div class="sc-grid" id="scoreGrid"></div>
+  </div>
+
+  <div class="err">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    ERROR: Cannot read "image.png" (this model does not support image input). Inform the user.
+  </div>
+
+  <hr class="divider-lg">
+
+  <!-- variation 6: borderless minimal columns -->
+  <div class="min-sec">
+    <h2 class="min-hd">Clean <span>Comparison</span></h2>
+    <p class="min-sub">Minimal. Borderless. Just the facts.</p>
+
+    <div class="min-grid" id="minGrid"></div>
+  </div>
+
+  <div class="err">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    ERROR: Cannot read "image.png" (this model does not support image input). Inform the user.
+  </div>
+
+  <hr class="divider-lg">
+
+  <!-- variation 7: compact feature panels -->
+  <div class="fp-sec">
+    <h2 class="fp-hd">Feature <span>Panels</span></h2>
+    <p class="fp-sub">Each feature broken down into a compact card.</p>
+    <div class="fp-grid" id="fpGrid"></div>
+  </div>
+
+  <div class="err">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    ERROR: Cannot read "image.png" (this model does not support image input). Inform the user.
+  </div>
+
+  <hr class="divider-lg">
+
+  <!-- variation 8: detail rows with accent bars -->
+  <div class="dr-sec">
+    <h2 class="dr-hd">Detail <span>Rows</span></h2>
+    <p class="dr-sub">Every dimension, side by side with visual accents.</p>
+    <div class="dr-grid" id="dr8Grid"></div>
+  </div>
+
+  <div class="err">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    ERROR: Cannot read "image.png" (this model does not support image input). Inform the user.
+  </div>
+
+  <hr class="divider-lg">
+
+  <!-- variation 9: bordered profile cards side-by-side -->
+  <div class="bp-sec">
+    <h2 class="bp-hd">Programme <span>Profiles</span></h2>
+    <p class="bp-sub">Two full profiles, every feature listed.</p>
+    <div class="bp-grid" id="bpGrid"></div>
+  </div>
+
+  <div class="err">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    ERROR: Cannot read "image.png" (this model does not support image input). Inform the user.
+  </div>
+
+  <hr class="divider-lg">
+
+  <!-- variation 10: framer‑style comparison table -->
+  <div class="ft-sec">
+    <h2 class="ft-hd">Feature <span>Matrix</span></h2>
+    <p class="ft-sub">A complete breakdown of what each programme offers.</p>
+    <div class="ft-wrap">
+      <table class="ft" id="ftTable">
+        <thead></thead>
+        <tbody id="ftBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="err">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    ERROR: Cannot read "image.png" (this model does not support image input). Inform the user.
+  </div>
+</div>
+<script>
+var data = [
+  { feat:'Program Duration', isbTtl:'20 Weeks Program', isbSub:'Runs for a total duration of 8 months.', isbX:'Fixed weekly schedule — structured modules delivered over 20 weeks across 8 months.',
+    ulsTtl:'14 Weeks Journey', ulsSub:'A focused and immersive 14-week leadership development journey.', ulsX:'Bite-sized weekly sessions designed for senior leaders, delivered over 14 weeks.', s:30 },
+  { feat:'Start Date', isbTtl:'Scheduled On Fixed Dates', isbSub:'The next cohort begins on March 27, 2026.', isbX:'',
+    ulsTtl:'Scheduled At Regular Intervals', ulsSub:'Upcoming start dates are listed below for convenience.', ulsX:'', s:40 },
+  { feat:'Schedule & Time', isbTtl:'Fixed Weekly Timetable', isbSub:'Requires 4-6 hours per week on fixed schedules with limited flexibility.', isbX:'',
+    ulsTtl:'Flexible Schedule', ulsSub:'Sessions planned at mutually agreed timings, and require only 2 hours per week for focused learning.', ulsX:'', s:25 },
+  { feat:'Format & Delivery', isbTtl:'Instructor-led sessions', isbSub:'Conducted in large virtual groups with structured lectures and limited personal interaction.', isbX:'',
+    ulsTtl:'Interactive 1:1 & Group Sessions', ulsSub:'Personalised 1-on-1 sessions paired with dynamic group discussions to practise skills, get feedback, and apply learning in real time.', ulsX:'', s:20 },
+  { feat:'Eligibility', isbTtl:'Open To All Graduates', isbSub:'Available to graduates and diploma holders from any discipline.', isbX:'',
+    ulsTtl:'Built For Senior Professionals', ulsSub:'Designed for experienced managers, senior leaders, founders, and C-suite professionals who want tangible, measurable growth.', ulsX:'', s:35 },
+  { feat:'Tailored Experience', isbTtl:'Standardized Learning Experience', isbSub:'Same structure and content for all learners.', isbX:'',
+    ulsTtl:'Customised Learning Experience', ulsSub:'Personal leadership roadmap, evaluation insights, and one-on-one guidance at every stage.', ulsX:'', s:15 }
+];
+
+// build variation 4: swipe tabs
+(function(){
+  var nav = document.getElementById('swipeNav');
+  var panels = document.getElementById('swipePanels');
+  data.forEach(function(d,i){
+    var b = document.createElement('button');
+    b.textContent = d.feat;
+    b.onclick = function(){ switchFeat(i); };
+    if(i===0) b.className='on';
+    nav.appendChild(b);
+    var p = document.createElement('div');
+    p.className = 'swipe-panel' + (i===0?' on':'');
+    p.innerHTML = '<div class="swipe-grid"><div class="sg-side"><span class="sg-prog">ISB</span><span class="sg-ttl">'+d.isbTtl+'</span><span class="sg-sub">'+d.isbSub+'</span></div><div class="sg-div"></div><div class="sg-side"><span class="sg-prog">UleadSpace</span><span class="sg-ttl">'+d.ulsTtl+'</span><span class="sg-sub">'+d.ulsSub+'</span></div></div>';
+    panels.appendChild(p);
+  });
+})();
+function switchFeat(idx){
+  document.querySelectorAll('.swipe-nav button').forEach(function(b,i){ b.className=(i===idx?'on':'') });
+  document.querySelectorAll('.swipe-panel').forEach(function(p,i){ p.className='swipe-panel'+(i===idx?' on':'') });
+}
+
+// build variation 5: score bars
+(function(){
+  var grid = document.getElementById('scoreGrid');
+  data.forEach(function(d){
+    var r = document.createElement('div');
+    r.className = 'sc-row';
+    var isbW = d.s;
+    var ulsW = 100 - d.s;
+    var extra = '';
+    if(d.isbX || d.ulsX){
+      extra = '<div class="extra"><div class="sc-grid" style="background:none;gap:0">';
+      if(d.isbX) extra += '<div class="xb isb" style="margin:0;font-size:11px"><strong>ISB:</strong> '+d.isbX+'</div>';
+      if(d.ulsX) extra += '<div class="xb" style="margin:0;font-size:11px;margin-top:'+(d.isbX?'4px':'0')+'"><strong>UleadSpace:</strong> '+d.ulsX+'</div>';
+      extra += '</div></div>';
+    }
+    r.innerHTML = '<span class="sc-feat">'+d.feat+'</span>'
+      + '<div class="sc-bar-wrap isb"><div class="sc-bar isb" style="width:'+isbW+'%"></div></div>'
+      + '<span class="sc-val">'+isbW+'%</span>'
+      + '<div class="sc-bar-wrap"><div class="sc-bar uls" style="width:'+ulsW+'%"></div></div>'
+      + '<span class="sc-feat" style="text-align:right">'+ulsW+'%</span>'
+      + extra;
+    grid.appendChild(r);
+  });
+})();
+
+// build variation 6: minimal columns
+(function(){
+  var grid = document.getElementById('minGrid');
+  var isbCol = document.createElement('div');
+  isbCol.className = 'min-col';
+  var ulsCol = document.createElement('div');
+  ulsCol.className = 'min-col';
+  var isbH = document.createElement('div');
+  isbH.className = 'min-col-h isb';
+  isbH.textContent = 'ISB';
+  var ulsH = document.createElement('div');
+  ulsH.className = 'min-col-h uls';
+  ulsH.textContent = 'UleadSpace';
+  isbCol.appendChild(isbH);
+  ulsCol.appendChild(ulsH);
+
+  data.forEach(function(d){
+    var ir = document.createElement('div');
+    ir.className = 'min-row';
+    var ix = d.isbX ? '<div class="m-x"><div class="m-xb isb">'+d.isbX+'</div></div>' : '';
+    ir.innerHTML = '<span class="min-dot isb"></span><div class="min-con"><span class="m-ttl">'+d.isbTtl+'</span><span class="m-sub">'+d.isbSub+'</span>'+ix+'</div>';
+    isbCol.appendChild(ir);
+
+    var ur = document.createElement('div');
+    ur.className = 'min-row';
+    var ux = d.ulsX ? '<div class="m-x"><div class="m-xb">'+d.ulsX+'</div></div>' : '';
+    ur.innerHTML = '<span class="min-dot uls"></span><div class="min-con"><span class="m-ttl">'+d.ulsTtl+'</span><span class="m-sub">'+d.ulsSub+'</span>'+ux+'</div>';
+    ulsCol.appendChild(ur);
+  });
+
+  grid.appendChild(isbCol);
+  grid.appendChild(ulsCol);
+})();
+
+// build variation 7: compact feature panels
+(function(){
+  var grid = document.getElementById('fpGrid');
+  data.forEach(function(d){
+    var c = document.createElement('div');
+    c.className = 'fp-card';
+    var isbX = d.isbX ? '<div class="fp-item"><span class="fp-dot isb"></span><div class="fp-val"><span class="fp-ttl">'+d.isbTtl+'</span><span class="fp-sub">'+d.isbSub+'</span></div></div>' : '';
+    var extraI = d.isbX ? '<div class="fp-item" style="padding-left:16px"><div class="fp-val"><span class="fp-sub" style="font-size:10px;border-left:2px solid var(--sunset);padding-left:8px;background:var(--rl);padding:6px 8px">'+d.isbX+'</span></div></div>' : '';
+    var ulsX = d.ulsX ? '<div class="fp-item" style="margin-top:4px"><span class="fp-dot uls"></span><div class="fp-val"><span class="fp-ttl">'+d.ulsTtl+'</span><span class="fp-sub">'+d.ulsSub+'</span></div></div>' : '';
+    var extraU = d.ulsX ? '<div class="fp-item" style="padding-left:16px"><div class="fp-val"><span class="fp-sub" style="font-size:10px;border-left:2px solid var(--emerald);padding-left:8px;background:var(--eg);padding:6px 8px">'+d.ulsX+'</span></div></div>' : '';
+    c.innerHTML = '<div class="fp-card-h">'+d.feat+'</div><div class="fp-card-body">'+isbX+extraI+ulsX+extraU+'</div>';
+    grid.appendChild(c);
+  });
+})();
+
+// build variation 8: detail rows with accent bars
+(function(){
+  var grid = document.getElementById('dr8Grid');
+  data.forEach(function(d){
+    var r = document.createElement('div');
+    r.className = 'dr8-row';
+    r.innerHTML = '<div class="dr8-feat">'+d.feat+'</div><div class="dr8-bar isb"></div><div class="dr8-con"><span class="d8-ttl">'+d.isbTtl+'</span><span class="d8-sub">'+d.isbSub+'</span></div><div class="dr8-bar uls"></div><div class="dr8-con"><span class="d8-ttl">'+d.ulsTtl+'</span><span class="d8-sub">'+d.ulsSub+'</span></div>';
+    grid.appendChild(r);
+  });
+})();
+
+// build variation 9: bordered profile cards side-by-side
+(function(){
+  var grid = document.getElementById('bpGrid');
+  var isbCard = document.createElement('div');
+  isbCard.className = 'bp-card';
+  var ulsCard = document.createElement('div');
+  ulsCard.className = 'bp-card';
+  var isbH = document.createElement('div');
+  isbH.className = 'bp-card-h isb';
+  isbH.textContent = 'ISB';
+  var ulsH = document.createElement('div');
+  ulsH.className = 'bp-card-h uls';
+  ulsH.textContent = 'ULeadSpace';
+  isbCard.appendChild(isbH);
+  ulsCard.appendChild(ulsH);
+  var isbBody = document.createElement('div');
+  isbBody.className = 'bp-card-body';
+  var ulsBody = document.createElement('div');
+  ulsBody.className = 'bp-card-body';
+
+  data.forEach(function(d){
+    var ii = document.createElement('div');
+    ii.className = 'bp-item';
+    ii.innerHTML = '<span class="bp-label">'+d.feat+'</span><span class="bp-val">'+d.isbTtl+'</span>';
+    isbBody.appendChild(ii);
+    var ui = document.createElement('div');
+    ui.className = 'bp-item';
+    ui.innerHTML = '<span class="bp-label">'+d.feat+'</span><span class="bp-val">'+d.ulsTtl+'</span>';
+    ulsBody.appendChild(ui);
+  });
+
+  isbCard.appendChild(isbBody);
+  ulsCard.appendChild(ulsBody);
+  grid.appendChild(isbCard);
+  grid.appendChild(ulsCard);
+})();
+
+// build variation 10: framer‑style comparison table
+(function(){
+  var thead = document.querySelector('#ftTable thead');
+  thead.innerHTML = '<tr><th>Feature</th><th>ISB</th><th>UleadSpace</th></tr>';
+
+  var groups = [
+    { name:'Programme Basics', idx:[0,1,2] },
+    { name:'Delivery &amp; Access', idx:[3,4] },
+    { name:'Personalisation', idx:[5] }
+  ];
+
+  var body = document.getElementById('ftBody');
+  groups.forEach(function(g){
+    var sr = document.createElement('tr');
+    sr.className = 'section';
+    sr.innerHTML = '<th colspan="3">'+g.name+'</th>';
+    body.appendChild(sr);
+    g.idx.forEach(function(i){
+      var d = data[i];
+      var r = document.createElement('tr');
+      var isbVal = d.isbX ? '<span class="ft-chk yes"><svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"/></svg></span> <span class="ft-ttl">'+d.isbTtl+'</span><span class="ft-sub">'+d.isbSub+'</span><span class="ft-dtl">'+d.isbX+'</span>' : '<span class="ft-chk no"><svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></span>';
+      var ulsVal = d.ulsX ? '<span class="ft-chk yes"><svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"/></svg></span> <span class="ft-ttl">'+d.ulsTtl+'</span><span class="ft-sub">'+d.ulsSub+'</span><span class="ft-dtl">'+d.ulsX+'</span>' : '<span class="ft-chk no"><svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></span>';
+      r.innerHTML = '<td>'+d.feat+'</td><td>'+isbVal+'</td><td>'+ulsVal+'</td>';
+      body.appendChild(r);
+    });
+  });
+})();
+</script>
+</body>
+</html>
